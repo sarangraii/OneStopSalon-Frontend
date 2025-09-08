@@ -1,0 +1,327 @@
+/* BookingSuccess.css */
+
+.booking-success-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Base styling for both confirmation and history boxes */
+.confirmation-box,
+.history-box {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  max-width: 600px;
+  width: 100%;
+  animation: slideUp 0.6s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Headings */
+.confirmation-box h2,
+.history-box h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.confirmation-box h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.confirmation-box h3::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 2px;
+}
+
+/* Booking Details */
+.booking-details {
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2rem 0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-details::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.booking-details p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  margin: 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  font-size: 1.1rem;
+  color: #374151;
+}
+
+.booking-details p:last-child {
+  border-bottom: none;
+}
+
+.booking-details strong {
+  color: #1f2937;
+  font-weight: 600;
+  min-width: 120px;
+}
+
+/* Info Text */
+.info-text {
+  text-align: center;
+  color: #6b7280;
+  font-size: 1.1rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(16, 185, 129, 0.05);
+  border-radius: 12px;
+  border-left: 4px solid #10b981;
+  line-height: 1.6;
+}
+
+/* Action Buttons Container */
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.action-buttons button,
+.action-buttons a button {
+  flex: 1;
+  min-width: 200px;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Primary Button (View Bookings, Back to Confirmation) */
+.action-buttons button:first-child {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  box-shadow: 0 10px 25px -5px rgba(102, 126, 234, 0.4);
+}
+
+.action-buttons button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -10px rgba(102, 126, 234, 0.6);
+}
+
+.action-buttons button:first-child:active {
+  transform: translateY(0);
+}
+
+/* Secondary Button (Browse More Services) */
+.action-buttons button:last-child,
+.action-buttons a:last-child button {
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  box-shadow: 0 4px 15px -3px rgba(102, 126, 234, 0.2);
+}
+
+.action-buttons button:last-child:hover,
+.action-buttons a:last-child button:hover {
+  background: #667eea;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 15px 30px -5px rgba(102, 126, 234, 0.4);
+}
+
+/* Booking History List */
+.booking-history-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.booking-history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.booking-history-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.booking-history-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 3px;
+}
+
+.booking-item {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.booking-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+}
+
+.booking-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 0 0 0 12px;
+}
+
+.booking-item p {
+  margin: 0.5rem 0;
+  color: #374151;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.booking-item strong {
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.booking-item p:last-child strong {
+  padding: 0.25rem 0.75rem;
+  background: #10b981;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Status-specific styling */
+.booking-item p:last-child strong[style*="confirmed"] {
+  background: #10b981;
+}
+
+.booking-item p:last-child strong[style*="pending"] {
+  background: #f59e0b;
+}
+
+.booking-item p:last-child strong[style*="cancelled"] {
+  background: #ef4444;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .booking-success-container {
+    padding: 1rem;
+  }
+  
+  .confirmation-box,
+  .history-box {
+    padding: 2rem 1.5rem;
+    margin: 1rem;
+  }
+  
+  .confirmation-box h2,
+  .history-box h2 {
+    font-size: 2rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+  
+  .action-buttons button,
+  .action-buttons a button {
+    min-width: 100%;
+  }
+  
+  .booking-details p {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 1rem 0;
+  }
+  
+  .booking-details strong {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .confirmation-box,
+  .history-box {
+    padding: 1.5rem 1rem;
+  }
+  
+  .confirmation-box h2,
+  .history-box h2 {
+    font-size: 1.75rem;
+  }
+  
+  .booking-details {
+    padding: 1.5rem;
+  }
+}
